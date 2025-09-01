@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow & Trust - Share Items with Your Community</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .items-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .items-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .item-card {
+            border: 2px solid #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .item-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .item-card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-card p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .auth-forms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-container h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .form-button:hover {
+            background: #5a67d8;
+        }
+
+        .message {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #2d5016;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <div class="logo">Borrow & Trust</div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#items">Browse Items</a>
+                    <a href="#register">Sign Up</a>
+                    <a href="#login">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <section id="home" class="hero">
+            <h1>Share & Borrow with Trust</h1>
+            <p>Join your community to lend and borrow items securely. Build your trust score and connect with neighbors.</p>
+            <a href="#register" class="cta-button">Get Started</a>
+        </section>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Platform</h3>
+                <p>Verified users and secure transactions with trust scoring system.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Easy Sharing</h3>
+                <p>List items you're willing to lend and find what you need to borrow.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Build Trust</h3>
+                <p>Earn ratings and build your reputation in the community.</p>
+            </div>
+        </div>
+
+        <div class="auth-forms">
+            <div class="form-container" id="register">
+                <h3>Create Account</h3>
+                <div id="register-message"></div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="form-button">Sign Up</button>
+                </form>
+            </div>
+
+            <div class="form-container" id="login">
+                <h3>Login</h3>
+                <div id="login-message"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                    <button type="submit" class="form-button">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <section id="items" class="items-section">
+            <h2>Available Items</h2>
+            <div class="items-grid" id="items-container">
+                <div class="item-card">
+                    <span class="category">Tools</span>
+                    <h4>Power Drill</h4>
+                    <p>Heavy duty power drill with various bits</p>
+                    <p><strong>Owner:</strong> John Doe ⭐4.8</p>
+                    <p><strong>Status:</strong> Available</p>
+                </div>
+                <div class="item-card">
+                    <span class="category">Electronics</span>
+                    <h4>Camera Lens</h4>
+                    <p>Canon 50mm portrait lens</p>
+                    <p><strong>Owner:</strong> Sarah Smith ⭐4.9</p>
+                    <p><strong>Status:</strong> Available</p>
+                </div>
+                <div class="item-card">
+                    <span class="category">Books</span>
+                    <h4>Programming Books</h4>
+                    <p>Collection of JavaScript and Node.js books</p>
+                    <p><strong>Owner:</strong> Mike Johnson ⭐4.7</p>
+                    <p><strong>Status:</strong> Available</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Borrow & Trust. Built with Node.js, Express, and MongoDB.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Registration form handler
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('register-message', 'Registration successful! You can now login.', 'success');
+                    document.getElementById('register-form').reset();
+                } else {
+                    showMessage('register-message', data.message, 'error');
+                }
+            } catch (error) {
+                showMessage('register-message', 'Error connecting to server', 'error');
+            }
+        });
+
+        // Login form handler
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                email: document.getElementById('login-email').value,
+                password: document.getElementById('login-password').value
+            };
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('login-message', 'Login successful! Welcome back.', 'success');
+                    document.getElementById('login-form').reset();
+                } else {
+                    showMessage('login-message', data.message, 'error');
+                }
+            } catch (error) {
+                showMessage('login-message', 'Error connecting to server', 'error');
+            }
+        });
+
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => {
+                element.innerHTML = '';
+            }, 5000);
+        }
+
+        // Load items from API
+        async function loadItems() {
+            try {
+                const response = await fetch('/api/items');
+                const items = await response.json();
+                
+                if (items.length > 0) {
+                    const container = document.getElementById('items-container');
+                    container.innerHTML = items.map(item => `
+                        <div class="item-card">
+                            <span class="category">${item.category}</span>
+                            <h4>${item.name}</h4>
+                            <p>${item.description}</p>
+                            <p><strong>Owner:</strong> ${item.owner?.name || 'Unknown'} ⭐${item.owner?.trustScore || '5.0'}</p>
+                            <p><strong>Status:</strong> ${item.availability ? 'Available' : 'Borrowed'}</p>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.log('Could not load items from API, using sample data');
+            }
+        }
+
+        // Load items when page loads
+        loadItems();
+    </script>
+</body>
+</html>
